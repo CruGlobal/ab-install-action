@@ -39,9 +39,10 @@ describe("installer calls exec", () => {
       ];
       await installAb();
 
-      assert.equal(fakeExec.callCount, 4);
+      assert.equal(fakeExec.callCount, 5);
       assert.equal(fakeExec.args[0], "docker swarm init");
       assert.deepEqual(fakeExec.args[2], expected);
+      assert.equal(fakeExec.args[3][0], "npm run --if-present postinstall");
    });
 
    it("with inputs", async () => {
@@ -68,9 +69,10 @@ describe("installer calls exec", () => {
       ];
       await installAb();
 
-      assert.equal(fakeExec.callCount, 4);
+      assert.equal(fakeExec.callCount, 5);
       assert.equal(fakeExec.args[0], "docker swarm init");
       assert.deepEqual(fakeExec.args[2], expected);
+      assert.equal(fakeExec.args[3][0], "npm run --if-present postinstall");
    });
 
    it("with the input runtime", async () => {
@@ -96,8 +98,9 @@ describe("installer calls exec", () => {
       ];
       await installAb();
 
-      assert.equal(fakeExec.callCount, 4);
+      assert.equal(fakeExec.callCount, 5);
       assert.equal(fakeExec.args[0], "docker swarm init");
       assert.deepEqual(fakeExec.args[2], expected);
+      assert.equal(fakeExec.args[3][0], "npm run --if-present postinstall");
    });
 });

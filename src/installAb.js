@@ -32,6 +32,12 @@ async function installAb() {
    await exec.exec(`npm i https://github.com/CruGlobal/ab-cli -g`);
 
    await exec.exec(`appbuilder install ${folder}`, installOpts);
+
+   // ab_runtime keeps dependency install scripts off (.npmrc ignore-scripts),
+   // so run its own postinstall (downloads the Cypress binary) explicitly.
+   await exec.exec("npm run --if-present postinstall", [], {
+      cwd: `./${folder}`,
+   });
    core.endGroup();
 
    core.startGroup("Waiting for the Stack to come down");
